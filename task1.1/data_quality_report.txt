@@ -1,0 +1,23 @@
+Data Quality Report - Generated at 2026-01-05 06:07:21
+============================================================
+
+1. Customers Table:
+   - Records Processed: 22
+   - Duplicates Removed: 2
+   - Missing Values Handled: 4
+   - Records Loaded Successfully: 16
+
+2. Products Table:
+   - Records Processed: 17
+   - Duplicates Removed: 2
+   - Missing Values Handled: 5
+   - Records Loaded Successfully: 15
+
+3. Sales/Orders Transformation:
+   - Records Processed: 34
+   - Duplicates Removed: 3
+   - Missing Values Handled: 3
+   - Total Transactions Loaded: 19
+
+Note: 'Missing Values Handled' includes rows dropped due to critical missing fields (like Email or IDs) 
+and fields filled with default values (like Price or Stock).
