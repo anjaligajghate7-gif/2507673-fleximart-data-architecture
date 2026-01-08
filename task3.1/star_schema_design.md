@@ -114,3 +114,14 @@ The transaction line-item level, or one entry per product per order, determines 
 To guarantee data warehouse performance and stability, surrogate keys are utilized in place of natural keys. Surrogate keys are system-generated, concise, and consistent, while natural keys from source systems may vary, change, or be reused between systems. This makes managing Slowly Changing Dimensions easier and increases join efficiency.
 
 By separating quantifiable facts from descriptive dimensions, this star schema design facilitates drill-down operations (e.g., annual sales → monthly → daily → product level) and roll-up activities (e.g., product → category → total sales), allowing for quick and simple analytical inquiries.
+
+Section 3: Sample Data Flow 
+
+When a customer puts a purchase order, a sales transaction starts in the operational (OLTP) system.
+For instance, on January 15, 2024, John Doe places Order #101 for two laptop computers at a cost of ₹50,000 each.
+
+The transaction is taken out of the source tables (orders, customers, and products) during the ETL process. The YYYYMMDD format is used to convert the order date into a surrogate date_key (20240115). To obtain their surrogate keys (product_key = 5, customer_key = 12), the product and customer are contrasted to current dimension records.
+
+After that, a single row representing just one order line item is loaded into the fact table with the converted data. Quantity × unit price is used to figure out the total amount.
+
+This procedure guarantees the successful storage of comprehensive transactional data while preserving relationships to descriptive dimensions for analytical reporting.
